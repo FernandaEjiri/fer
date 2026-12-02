@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquivo Confidencial | Blog da Wandinha</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Layout específico para os cards e espaços de imagem dos personagens */
+        .ficha-personagem {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .espaco-foto-personagem {
+            flex-shrink: 0;
+            width: 140px;
+            height: 175px;
+            border: 1px dashed currentColor;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.85;
+            background-color: rgba(0, 0, 0, 0.15);
+        }
+
+        .espaco-foto-personagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dados-personagem {
+            flex: 1;
+        }
+
+        .dados-personagem h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .dados-personagem ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .dados-personagem li {
+            margin-bottom: 8px;
+        }
+
+        .emoji-representativo {
+            font-size: 1.2rem;
+            margin-left: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .ficha-personagem {
+                flex-direction: column;
+                align-items: center;
+            }
+            .espaco-foto-personagem {
+                width: 160px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="menu-acessibilidade">
+        <img src="mao.gif" alt="GIF animado do Mãozinha" class="gif-acessibilidade">
+        <button id="btnModoEscuro" aria-label="Alternar entre modo gótico e modo claro">Alternar Modo Gótico ⚰️</button>
+        <button id="btnAumentarFonte" aria-label="Aumentar tamanho do texto">Aumentar Fonte +</button>
+        <button id="btnDiminuirFonte" aria-label="Diminuir tamanho do texto">Diminuir Fonte -</button>
+        <button id="btnLeituraVoz" aria-label="Ouvir o texto do artigo">Ouvir Texto 🔊</button>
+    </nav>
+
+    <div class="teia-topo-esquerda"></div>
+    <div class="aranha-balancando">🕷️</div>
+
+    <div class="container-principal">
+        <header class="cabecalho-blog">
+            <div class="topo-layout">
+                <div class="espaco-logo">
+                    <img src="l2.png" alt="Logo Escola Nunca Mais" class="logo-blog">
+                </div>
+                <div class="meta-blog">Est. 2026 | Nível Máximo de Sigilo</div>
+            </div>
+            <h1 class="titulo-blog">
+                <span class="parte-um">Arquivo Confidencial 🗝️</span>
+                <span class="parte-dois">Avaliação de Suspeitos e Peões</span>
+            </h1>
+        </header>
+
+        <div class="layout-blog">
+            <main class="conteudo-principal">
+                <article id="textoConteudo" class="post-blog">
+                    <header class="header-post">
+                        <h2>ARQUIVO CONFIDENCIAL – AVALIAÇÃO DE SUSPEITOS E PEÕES</h2>
+                    </header>
+
+                    <!-- Enid Sinclair -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="enid.jpg" alt="Foto de Enid Sinclair" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Enid Sinclair]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Enid Sinclair</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Colega de quarto / Anomalia cromática ambulante.</li>
+                                <li><strong>Observações:</strong> Nível de toxicidade positivo-tóxica beirando o letal. Possui garras retráteis que recusa usar por medo de estragar a manicure, o que é um desperdício evolutivo trágico.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> Reage violentamente à privação de fofocas e tem uma obsessão patológica por aprovação materna. Útil como distração sonora e fonte involuntária de informações sobre a hierarquia social da escola. <span class="emoji-representativo" aria-label="Representação: Lobisomem / Arco-íris">🐺🌈</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Xavier Thorpe -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="xavier.jpg" alt="Foto de Xavier Thorpe" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Xavier Thorpe]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Xavier Thorpe</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Artista melancólico / Suspeito conveniente.</li>
+                                <li><strong>Observações:</strong> Habilidade psíquica de dar vida a desenhos — fascinante, embora seu gosto estético seja terrivelmente derivativo. Frequentemente encontrado rondando cenas de crime com a expressão de quem ensaiou o olhar no espelho.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> Ressentimento mal disfarçado em relação ao pai famoso e uma fixação quase doentia em provar sua inocência. Mantém um galpão trancado cujo cheiro de tinta a óleo esconde o odor metálico de algo muito mais antigo. <span class="emoji-representativo" aria-label="Representação: Paleta de pintura">🎨</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Tyler Galpin -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="tyler.jpg" alt="Foto de Tyler Galpin" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Tyler Galpin]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Tyler Galpin</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Barista local / Variável instável.</li>
+                                <li><strong>Observações:</strong> Filho do xerife. Apresenta uma fachada de "garoto comum oprimido pela cidade pequena" que é quase convincente demais para ser natural. Prepara um café medíocre, mas possui reflexos físicos incompatíveis com alguém que passa o dia limpando balcões.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> Cicatriz recente na altura da clavícula esquerda, disfarçada sob a gola da camisa, e uma aversão sutil a sons agudos. Ignora o passado da própria mãe com uma precisão suspeita. <span class="emoji-representativo" aria-label="Representação: Café">☕</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Bianca Barclay -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="bianca.jpg" alt="Foto de Bianca Barclay" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Bianca Barclay]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Bianca Barclay</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Sereia / Rival funcional.</li>
+                                <li><strong>Observações:</strong> Manipuladora nata que usa o canto para dobrar vontades fracas, embora dependa de um amuleto para conter o próprio poder. Sua necessidade de perfeição acadêmica e social é uma armadura pesada demais para quem não tem nada a esconder.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> O brilho intenso da pedra em seu colar oscila quando ela mente sobre seu histórico familiar. Tem pavor de retornar ao controle de uma organização externa — provavelmente um culto liderado pela própria mãe. <span class="emoji-representativo" aria-label="Representação: Sereia">🧜‍♀️</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Eugene Ottinger -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="eugene.jpg" alt="Foto de Eugene Ottinger" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Eugene Ottinger]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Eugene Ottinger</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Apicultor / Aliado descartável (por enquanto).</li>
+                                <li><strong>Observações:</strong> Lealdade canina e total falta de autopreservação. Seu controle sobre enxames o torna uma arma biológica silenciosa e subestimada pelos demais excluídos.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> Alergia severa a qualquer forma de rejeição social e uma tendência a anotar absolutamente tudo o que vê na floresta em um caderno manchado de mel. <span class="emoji-representativo" aria-label="Representação: Abelha">🐝</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Diretora Larissa Weems -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="weems.jpg" alt="Foto da Diretora Larissa Weems" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Diretora Larissa Weems]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Diretora Larissa Weems</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Metamorfa / Burocrata manipuladora.</li>
+                                <li><strong>Observações:</strong> Obsessão doentia pela reputação pública de Nunca Mais, disposta a encobrir assassinatos para evitar manchetes negativas. Guarda um rancor histórico mal resolvido com minha mãe.</li>
+                                <li><strong>Ponto Fraco / Pista:</strong> Frascos vazios de tranquilizantes pesados escondidos no fundo falso da gaveta de arquivos mortos. Seu disfarce perfeito falha por frações de segundo quando confrontada com o nome de Garrett Gates. <span class="emoji-representativo" aria-label="Representação: Máscaras teatrais">🎭</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <header class="header-post">
+                        <h2>ESPÉCIMES DE BAIXA RELEVÂNCIA BIOLÓGICA</h2>
+                    </header>
+
+                    <!-- Kent -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="kent.jpg" alt="Foto de Kent" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Kent]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Kent (Sereia / Integrante da equipe de remo)</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Peso morto aquático.</li>
+                                <li><strong>Observações:</strong> Passa noventa por cento do tempo seguindo Bianca Barclay como um peixe-piloto desprovido de cérebro próprio. Sua maior contribuição intelectual até hoje foi confundir um livro de necromancia com um manual de remo.</li>
+                                <li><strong>Nota:</strong> Não representa ameaça, a menos que o plano envolva morrer de tédio ouvindo suas teorias sobre hidratação. <span class="emoji-representativo" aria-label="Representação: Tritão">🧜‍♂️</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <hr>
+
+                    <!-- Sr. Phillips -->
+                    <section class="ficha-personagem">
+                        <div class="espaco-foto-personagem">
+                            <img src="Yoko.jpg" alt="Foto da Yoko Tanaka" onerror="this.style.display='none'; this.parentElement.innerText='[Espaço Imagem: Sr. Phillips]';">
+                        </div>
+                        <div class="dados-personagem">
+                            <h3>Yoko Tanaka (Vampira descolada da Academia Nevermore / Membro da Sociedade Nightshade)</h3>
+                            <ul>
+                                <li><strong>Classificação:</strong> Parasita social de baixo rendimento.</li>
+                                <li><strong>Observações:</strong> Desperdiça o potencial da imortalidade agindo como uma subcelebridade de corredor, mais preocupada com a estética de seus óculos escuros e a procedência de seu sangue sintético do que com qualquer conspiração minimamente respeitável. Como membro da Sociedade Nightshade, sua única contribuição real é diluir o sigilo de uma organização secular com fofocas irrelevantes e festas clandestinas de gosto musical duvidoso.</li>
+                                <li><strong>Nota:</strong> Completamente inútil para fins estratégicos. Se fosse exposta à luz solar amanhã, a única perda mensurável para Nevermore seria uma queda drástica no consumo de bolsas térmicas e futilidades. <span class="emoji-representativo" aria-label="Representação: Vassoura / Limpeza">🦇</span></li>
+                            </ul>
+                        </div>
+                    </section>
+                </article>
+            </main>
+
+            <aside class="barra-lateral">
+                <div class="widget-blog">
+                    <h3>Retorno</h3>
+                    <ul>
+                        <li><a href="index.html">Voltar à Página Inicial 🕯️</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="rodape">
+            <p>&copy; 2026 - Desenvolvido por fã</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

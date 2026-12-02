@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural de Nunca Mais | Blog da Wandinha</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- ESTILOS DO BOTÃO GLITTER --- */
+        .btn-glitter {
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #ffd700, #40e0d0, #ff0080);
+            background-size: 300% 300%;
+            color: #ffffff;
+            font-weight: bold;
+            border: 2px solid #fff;
+            border-radius: 25px;
+            padding: 8px 16px;
+            cursor: pointer;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 12px rgba(255, 105, 180, 0.8);
+            animation: brilhoArcoIris 3s ease infinite, pulsar 1.5s infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        .btn-glitter:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px #ff69b4, 0 0 30px #ffd700;
+        }
+
+        @keyframes brilhoArcoIris {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulsar {
+            from { box-shadow: 0 0 8px #ff69b4; }
+            to { box-shadow: 0 0 18px #ffd700; }
+        }
+
+        /* --- ESTILOS DO MODAL DA ENID --- */
+        .modal-glitter-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 182, 193, 0.75);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-glitter-conteudo {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #e0ffff 100%);
+            border: 4px dashed #ff69b4;
+            border-radius: 20px;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 25px 30px;
+            color: #4a0e4e;
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            position: relative;
+            animation: aparecerPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes aparecerPop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .aviso-sistema-enid {
+            background: linear-gradient(90deg, #ff1493, #ff8c00, #9370db);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .modal-glitter-conteudo ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .modal-glitter-conteudo li {
+            margin-bottom: 12px;
+        }
+
+        .btn-fechar-glitter {
+            display: block;
+            margin: 20px auto 0;
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-fechar-glitter:hover {
+            background: #c71585;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="menu-acessibilidade">
+        <img src="mao.gif" alt="GIF animado do Mãozinha" class="gif-acessibilidade">
+        <button id="btnModoEscuro" aria-label="Alternar entre modo gótico e modo claro">Alternar Modo Gótico ⚰️</button>
+        <button id="btnAumentarFonte" aria-label="Aumentar tamanho do texto">Aumentar Fonte +</button>
+        <button id="btnDiminuirFonte" aria-label="Diminuir tamanho do texto">Diminuir Fonte -</button>
+        <button id="btnLeituraVoz" aria-label="Ouvir o texto do artigo">Ouvir Texto 🔊</button>
+        <!-- NOVO BOTÃO DE ALERTA GLITTER -->
+        <button id="btnAlertaGlitter" class="btn-glitter" aria-label="Ativar alerta glitter da Enid">✨ Alerta Glitter 💖</button>
+    </nav>
+
+    <!-- MODAL DE ALERTA GLITTER DA ENID -->
+    <div id="modalGlitter" class="modal-glitter-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloAlertaEnid">
+        <div class="modal-glitter-conteudo">
+            <div id="tituloAlertaEnid" class="aviso-sistema-enid">
+                AVISO DO SISTEMA: Acesso não autorizado detectado... Firewall sombrio substituído por glitter e boas vibrações! 💖🌈✨
+            </div>
+            
+            <p><strong>Oi, gente! Aqui é a Enid!</strong> Hackeei rapidinho o site preto e branco deprimente da Wandinha porque ninguém aguenta ler aquelas ameaças dela sem ter um ataque de pânico. Fiz uma reforma no código (adicionei uns emojis porque estava muito triste) e trouxe os avisos que <strong>REALMENTE</strong> importam essa semana:</p>
+            
+            <ul>
+                <li><strong>Rave'N Dance (O Baile do Ano!):</strong> O tema vai ser Nevasca Cristalina e eu já estou surtando para escolher meu look! Caprichem no branco, prata e muito brilho. Ah, e se algum corajoso tiver a audácia de convidar a dona deste site para dançar, me manda mensagem antes para eu preparar a câmera! ❄️💃</li>
+                <li><strong>Clube de Apicultura:</strong> O Eugene me pediu para postar aqui (já que a Wandinha apagou o rascunho dele) que as colmeias estão a mil essa semana e ele precisa de voluntários para a colheita de mel. Ele garante que as abelhas são uns doces, mas usem os trajes de proteção por precaução! 🐝🍯</li>
+                <li><strong>Alerta de Sobrevivência no Ophelia Hall:</strong> Pessoal, quem estiver ouvindo música alta depois das 22h, por favor, abaixa o volume! Eu amo uma festa, mas a proprietária oficial desta página jurou que vai arremessar a próxima caixa de som pela sacada — e quando ela descobrir que eu invadi o servidor dela, eu mesma vou precisar de abrigo! 🎧🤫</li>
+            </ul>
+
+            <p><em>Saindo do sistema antes que ela volte da aula de violoncelo! Beijos da Enid! 🐺🐾</em></p>
+            
+            <button id="btnFecharGlitter" class="btn-fechar-glitter">Sair antes que a Wandinha veja! 🏃‍♀️💨</button>
+        </div>
+    </div>
+
+    <div class="teia-topo-esquerda"></div>
+    <div class="aranha-balancando">🕷️</div>
+
+    <div class="container-principal">
+        <header class="cabecalho-blog">
+            <div class="topo-layout">
+                <div class="espaco-logo">
+                    <img src="l2.png" alt="Logo Escola Nunca Mais" class="logo-blog">
+                </div>
+                <div class="meta-blog">Est. 2026 | Mural de Avisos</div>
+            </div>
+            <h1 class="titulo-blog">
+                <span class="parte-um">Mural de Nunca Mais</span>
+                <span class="parte-dois">Avisos, Desaparecimentos e Maldições</span>
+            </h1>
+        </header>
+
+        <div class="layout-blog">
+            <main class="conteudo-principal">
+                <article id="textoConteudo" class="post-blog">
+                    <header class="header-post">
+                        <h2>Comunicados da Semana</h2>
+                        <p class="autor"><strong>Atualizado por:</strong> Wandinha Addams</p>
+                    </header>
+
+                    <p><strong>Toque de Recolher:</strong> Devido aos uivos incomuns vindos da floresta norte, todos os alunos devem retornar aos dormitórios antes da lua cheia atingir o ápice.</p>
+                    <p><strong>Copa Poe:</strong> As inscrições para a regata anual estão abertas. Sabotagens são tecnicamente proibidas, mas amplamente esperadas.</p>
+                    <p><strong>Achados e Perdidos:</strong> Uma adaga cerimonial de prata foi encontrada perto da estufa. Reivindique-a antes que eu decida incorporá-la à minha coleção.</p>
+                </article>
+            </main>
+
+            <aside class="barra-lateral">
+                <div class="widget-blog">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="index.html">Diário Principal 🕯️</a></li>
+                        <li><a href="mural.html">Mural de Nunca Mais</a></li>
+                        <li><a href="esgrima.html">Clube de Esgrima</a></li>
+                        <li><a href="arquivos.html">Arquivos Secretos ⚰️</a></li>
+                        <li><a href="quiz.html">Quiz Sombrio 🕷️</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="rodape">
+            <p>&copy; 2026 - Desenvolvido por fã</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Script para abrir e fechar o Alerta Glitter da Enid
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnAlerta = document.getElementById('btnAlertaGlitter');
+            const modalGlitter = document.getElementById('modalGlitter');
+            const btnFechar = document.getElementById('btnFecharGlitter');
+
+            btnAlerta.addEventListener('click', () => {
+                modalGlitter.style.display = 'flex';
+            });
+
+            btnFechar.addEventListener('click', () => {
+                modalGlitter.style.display = 'none';
+            });
+
+            // Fecha também se clicar fora da caixinha rosa
+            modalGlitter.addEventListener('click', (e) => {
+                if (e.target === modalGlitter) {
+                    modalGlitter.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

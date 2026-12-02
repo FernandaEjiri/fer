@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Sombrio | Blog da Wandinha</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Barra horizontal integrada ao tema gótico de Nunca Mais */
+        .barra-quizzes-horizontal {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 30px 0;
+            padding: 14px;
+            background-color: #141118;
+            border-top: 2px solid #4a2c6b;
+            border-bottom: 2px solid #4a2c6b;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .barra-quizzes-horizontal a {
+            text-decoration: none;
+            padding: 10px 18px;
+            font-weight: bold;
+            color: #e6e1ec;
+            background-color: #1f1a26;
+            border: 1px solid #5c3a82;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+        }
+
+        .barra-quizzes-horizontal a:hover,
+        .barra-quizzes-horizontal a:focus {
+            background-color: #4a2c6b;
+            color: #ffffff;
+            border-color: #9b6bc9;
+            transform: translateY(-2px);
+            box-shadow: 0 0 10px rgba(138, 79, 199, 0.5);
+        }
+
+        /* Adaptação automática para modo claro */
+        body.modo-claro .barra-quizzes-horizontal,
+        body.light-mode .barra-quizzes-horizontal {
+            background-color: #ece6f2;
+            border-color: #6b4694;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.modo-claro .barra-quizzes-horizontal a,
+        body.light-mode .barra-quizzes-horizontal a {
+            background-color: #ffffff;
+            color: #1a1224;
+            border-color: #6b4694;
+        }
+
+        body.modo-claro .barra-quizzes-horizontal a:hover,
+        body.light-mode .barra-quizzes-horizontal a:hover {
+            background-color: #4a2c6b;
+            color: #ffffff;
+        }
+
+        /* Botão secreto oculto fixado na lateral superior esquerda */
+        .btn-secreto-beladona {
+            position: fixed;
+            left: 8px;
+            top: 68px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            opacity: 0.16;
+            padding: 6px;
+            z-index: 9999;
+            filter: grayscale(100%);
+            transition: opacity 0.3s ease, transform 0.3s ease, filter 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-secreto-beladona:hover,
+        .btn-secreto-beladona:focus {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.25);
+            background-color: #1f1a26;
+            border-color: #9b6bc9;
+            box-shadow: 0 0 12px rgba(155, 107, 201, 0.7);
+            outline: none;
+        }
+
+        /* Estilização do Quiz Secreto da Sociedade Beladona */
+        .alerta-beladona {
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            background-color: #1b1326;
+            border-left: 4px solid #9b6bc9;
+            color: #d8c8eb;
+            font-style: italic;
+            border-radius: 4px;
+        }
+
+        body.modo-claro .alerta-beladona,
+        body.light-mode .alerta-beladona {
+            background-color: #efe6fa;
+            color: #2c1a40;
+            border-left-color: #5c3a82;
+        }
+
+        .pergunta-beladona {
+            margin-bottom: 22px;
+            padding: 16px;
+            background-color: #16121c;
+            border: 1px solid #3a2354;
+            border-radius: 6px;
+        }
+
+        body.modo-claro .pergunta-beladona,
+        body.light-mode .pergunta-beladona {
+            background-color: #faf7fc;
+            border-color: #c8b2e0;
+        }
+
+        .pergunta-beladona h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            color: #e6e1ec;
+        }
+
+        body.modo-claro .pergunta-beladona h3,
+        body.light-mode .pergunta-beladona h3 {
+            color: #1a1224;
+        }
+
+        .opcao-beladona {
+            display: block;
+            margin: 8px 0;
+            padding: 10px 12px;
+            background-color: #1f1a26;
+            border: 1px solid #4a2c6b;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .opcao-beladona:hover {
+            background-color: #2e243b;
+            border-color: #9b6bc9;
+        }
+
+        body.modo-claro .opcao-beladona,
+        body.light-mode .opcao-beladona {
+            background-color: #ffffff;
+            border-color: #b79cd4;
+            color: #1a1224;
+        }
+
+        body.modo-claro .opcao-beladona:hover,
+        body.light-mode .opcao-beladona:hover {
+            background-color: #efe6fa;
+        }
+
+        .opcao-beladona input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #9b6bc9;
+        }
+
+        .btn-quiz-secreto {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 12px 24px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #ffffff;
+            background-color: #4a2c6b;
+            border: 1px solid #9b6bc9;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-quiz-secreto:hover {
+            background-color: #633b8f;
+            box-shadow: 0 0 12px rgba(155, 107, 201, 0.6);
+        }
+
+        /* Estilo do Arquivo de Verificação do Quiz Oculto */
+        .dossie-verificacao {
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px dashed #9b6bc9;
+            background-color: #141118;
+            color: #e6e1ec;
+            border-radius: 4px;
+        }
+
+        .dossie-verificacao h4 {
+            margin-top: 0;
+            color: #c59bf0;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .dossie-verificacao ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .dossie-verificacao li {
+            margin-bottom: 8px;
+        }
+
+        body.modo-claro .dossie-verificacao,
+        body.light-mode .dossie-verificacao {
+            background-color: #f5f0fa;
+            color: #1a1224;
+            border-color: #6b4694;
+        }
+
+        body.modo-claro .dossie-verificacao h4,
+        body.light-mode .dossie-verificacao h4 {
+            color: #4a2c6b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão secreto oculto na lateral superior esquerda -->
+    <button type="button" id="btnSecretoBeladona" class="btn-secreto-beladona" aria-label="Passagem secreta: Arquivos Proibidos de Nevermore" title="...">🪻</button>
+
+    <nav class="menu-acessibilidade">
+        <img src="mao.gif" alt="GIF animado do Mãozinha" class="gif-acessibilidade">
+        <button id="btnModoEscuro" aria-label="Alternar entre modo gótico e modo claro">Alternar Modo Gótico ⚰️</button>
+        <button id="btnAumentarFonte" aria-label="Aumentar tamanho do texto">Aumentar Fonte +</button>
+        <button id="btnDiminuirFonte" aria-label="Diminuir tamanho do texto">Diminuir Fonte -</button>
+        <button id="btnLeituraVoz" aria-label="Ouvir o texto do artigo">Ouvir Texto 🔊</button>
+        
+        <!-- Botão Segredos inicialmente oculto -->
+        <button id="btnSegredos" class="botao-segredos" style="display: none;" aria-label="Acessar arquivos secretos">Segredos 🗝️</button>
+    </nav>
+
+    <div class="teia-topo-esquerda"></div>
+    <!-- Aranha com ID para servir de gatilho -->
+    <div id="aranhaSecreta" class="aranha-balancando" title="Não toque..." style="cursor: pointer;">🕷️</div>
+
+    <div class="container-principal">
+        <header class="cabecalho-blog">
+            <div class="topo-layout">
+                <div class="espaco-logo">
+                    <img src="l2.png" alt="Logo Escola Nunca Mais" class="logo-blog">
+                </div>
+                <div class="meta-blog">Est. 2026 | Avaliação Psicológica e Sombria</div>
+            </div>
+            <h1 class="titulo-blog">
+                <span class="parte-um">Quizzes Sombrios</span>
+                <span class="parte-dois">Avaliações da Academia Nunca Mais</span>
+            </h1>
+        </header>
+
+        <!-- Barra Horizontal de Quizzes abaixo do cabeçalho -->
+        <nav class="barra-quizzes-horizontal" aria-label="Seleção de Quizzes">
+            <a href="quiz.html?quiz=universo">🕯️ O Universo Sombrio</a>
+            <a href="quiz.html?quiz=poderes">🔮 Poderes e Segredos</a>
+            <a href="quiz.html?quiz=cenas">🎻 Cenas Icônicas</a>
+            <a href="quiz.html?quiz=perfil">🐺 Perfil de Excluído</a>
+        </nav>
+
+        <div class="layout-blog">
+            <main class="conteudo-principal">
+                <article id="textoConteudo" class="post-blog">
+                    <header class="header-post">
+                        <h2 id="tituloQuizAtual">O Universo Sombrio de Wandinha 🕯️</h2>
+                        <p class="autor"><strong>Examinadora:</strong> Wandinha Addams</p>
+                    </header>
+
+                    <section class="quiz-container" id="quizWandinha">
+                        <p id="descricaoQuizAtual" class="descricao-quiz">Responda com sinceridade. Qualquer sinal de otimismo excessivo será penalizado.</p>
+                        
+                        <!-- As perguntas serão injetadas aqui via JavaScript -->
+                        <div id="perguntasContainer"></div>
+
+                        <button type="button" id="btnFinalizarQuiz" class="btn-quiz" style="display: none;">Revelar Meu Destino ⚰️</button>
+
+                        <div id="resultadoQuiz" class="resultado-quiz" style="display: none;"></div>
+                    </section>
+                </article>
+            </main>
+
+            <aside class="barra-lateral">
+                <div class="widget-blog">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="index.html">Diário Principal 🕯️</a></li>
+                        <li><a href="mural.html">Mural de Nunca Mais</a></li>
+                        <li><a href="esgrima.html">Clube de Esgrima</a></li>
+                        <li><a href="arquivos.html">Arquivos Secretos ⚰️</a></li>
+                        <li><a href="quiz.html">Quiz Sombrio 🕷️</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="rodape">
+            <p>&copy; 2026 - Desenvolvido por fã</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const dossieBeladona = [
+                {
+                    numero: 1,
+                    pergunta: "1. Qual é o gesto exato (número de estalos) necessário para abrir a passagem secreta atrás da estátua de Edgar Allan Poe para a biblioteca da Sociedade Beladona?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Um estalo seco" },
+                        { letra: "b", texto: "b) Dois estalos seguidos" },
+                        { letra: "c", texto: "c) Três estalos pausados" },
+                        { letra: "d", texto: "d) Quatro estalos em ritmo de valsa" }
+                    ],
+                    correta: "b",
+                    explicacao: "1-b: Dois estalos seguidos (a clássica assinatura da Família Addams)."
+                },
+                {
+                    numero: 2,
+                    pergunta: "2. Qual veneno mortal Marilyn Thornhill (Laurel Gates) utilizou no chá para tentar eliminar a diretora Larissa Weems?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Cicuta líquida" },
+                        { letra: "b", texto: "b) Beladona destilada" },
+                        { letra: "c", texto: "c) Extrato de acônito (mata-lobos)" },
+                        { letra: "d", texto: "d) Veneno de escorpião-imperador" }
+                    ],
+                    correta: "b",
+                    explicacao: "2-b: Beladona destilada (aplicada discretamente na bebida da diretora Weems)."
+                },
+                {
+                    numero: 3,
+                    pergunta: "3. Qual era o verdadeiro parentesco de Joseph Crackstone com Laurel Gates, detalhe que explicava sua obsessão em ressuscitar o peregrino?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Ela era sua descendente direta" },
+                        { letra: "b", texto: "b) Ela era reencarnação de sua esposa" },
+                        { letra: "c", texto: "c) Ela pertencia à ordem dos caçadores de bruxas de Salem" },
+                        { letra: "d", texto: "d) Ela era irmã de Garrett Gates, apenas vingando a família sem laço sanguíneo com Crackstone" }
+                    ],
+                    correta: "a",
+                    explicacao: "3-a: Ela era descendente direta de Joseph Crackstone, buscando terminar o extermínio dos excluídos iniciado por ele."
+                },
+                {
+                    numero: 4,
+                    pergunta: "4. O que o Dr. Kinbott (a terapeuta de Wandinha) escondia em seu consultório que fez Wandinha suspeitar inicialmente que ela fosse a mestra do Hyde?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Um diário escrito em latim antigo" },
+                        { letra: "b", texto: "b) Animais empalhados (taxidermia) com cortes cirúrgicos idênticos aos das vítimas" },
+                        { letra: "c", texto: "c) Frascos de beladona escondidos atrás dos livros" },
+                        { letra: "d", texto: "d) Mapas das cavernas da floresta de Jericó" }
+                    ],
+                    correta: "b",
+                    explicacao: "4-b: Animais empalhados por taxidermia, o que levou Wandinha a associar a precisão dos cortes da terapeuta aos ataques do monstro."
+                },
+                {
+                    numero: 5,
+                    pergunta: "5. Qual parte específica do corpo humano o Hyde coletava de suas vítimas para o ritual de ressurreição de Joseph Crackstone?",
+                    opcoes: [
+                        { letra: "a", texto: "a) O coração, os olhos e a língua" },
+                        { letra: "b", texto: "b) Órgãos específicos (como rins, coração e vesícula) para montar um novo corpo" },
+                        { letra: "c", texto: "c) Apenas gotas de sangue de excluídos de cada espécie" },
+                        { letra: "d", texto: "d) Mechas de cabelo e ossos das mãos" }
+                    ],
+                    correta: "b",
+                    explicacao: "5-b: Órgãos humanos específicos de diferentes vítimas, usados por Laurel Gates como partes físicas para o ritual de necromancia."
+                },
+                {
+                    numero: 6,
+                    pergunta: "6. Como Goody Addams conseguiu derrotar Joseph Crackstone séculos antes, antes de ser queimada no celeiro?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Envenenando a água do poço de Jericó" },
+                        { letra: "b", texto: "b) Atravessando o coração dele com uma adaga embebida em sangue Addams" },
+                        { letra: "c", texto: "c) Lançando uma maldição de sangue que selou a cripta dele até que uma descendente Addams a abrisse" },
+                        { letra: "d", texto: "d) Trancando-o vivo dentro do próprio caixão de pedra" }
+                    ],
+                    correta: "c",
+                    explicacao: "6-c: Goody selou a cripta com uma maldição de sangue — ironicamente, o sangue de Wandinha foi o catalisador necessário para quebrá-la."
+                },
+                {
+                    numero: 7,
+                    pergunta: "7. Qual era o verdadeiro motivo pelo qual Gomez Addams foi preso na juventude em Jericó, segredo guardado por décadas por ele e Morticia?",
+                    opcoes: [
+                        { letra: "a", texto: "a) Ele confessou falsamente o assassinato de Garrett Gates para proteger Morticia, que o matou em legítima defesa" },
+                        { letra: "b", texto: "b) Ele incendiou a mansão dos Gates durante uma discussão" },
+                        { letra: "c", texto: "c) Ele roubou o livro de feitiços de Goody Addams da prefeitura" },
+                        { letra: "d", texto: "d) Ele envenenou Garrett Gates por ciúmes de Morticia" }
+                    ],
+                    correta: "a",
+                    explicacao: "7-a: Garrett Gates estava sob efeito de beladona e tentou matar Gomez; Morticia o atingiu com uma espada para salvar Gomez, que assumiu a culpa no tribunal."
+                }
+            ];
+
+            function ativarQuizBeladona() {
+                const titulo = document.getElementById("tituloQuizAtual");
+                const descricao = document.getElementById("descricaoQuizAtual");
+                const container = document.getElementById("perguntasContainer");
+                const btnPadrao = document.getElementById("btnFinalizarQuiz");
+                const resultado = document.getElementById("resultadoQuiz");
+
+                titulo.textContent = "Arquivos Proibidos de Nevermore: O que os Vivos Não Deveriam Saber";
+                descricao.innerHTML = `<div class="alerta-beladona"><strong>Atenção:</strong> Este dossiê contém registros que deveriam permanecer trancados na biblioteca secreta de Nevermore. Se você revelar estas respostas aos "normies", as consequências serão devidamente aplicadas.</div>`;
+
+                if (btnPadrao) btnPadrao.style.display = "none";
+                resultado.style.display = "none";
+                resultado.innerHTML = "";
+
+                let htmlPerguntas = "";
+                dossieBeladona.forEach((item) => {
+                    htmlPerguntas += `<div class="pergunta-beladona">
+                        <h3>${item.pergunta}</h3>
+                        ${item.opcoes.map(op => `
+                            <label class="opcao-beladona">
+                                <input type="radio" name="beladona_q${item.numero}" value="${op.letra}">
+                                ${op.texto}
+                            </label>
+                        `).join("")}
+                    </div>`;
+                });
+
+                htmlPerguntas += `<button type="button" id="btnVerificarBeladona" class="btn-quiz-secreto">Deslacrar Arquivo de Verificação 🗝️</button>`;
+                container.innerHTML = htmlPerguntas;
+
+                document.getElementById("btnVerificarBeladona").addEventListener("click", () => {
+                    let acertos = 0;
+                    let respondidas = 0;
+
+                    dossieBeladona.forEach((item) => {
+                        const selecionada = document.querySelector(`input[name="beladona_q${item.numero}"]:checked`);
+                        if (selecionada) {
+                            respondidas++;
+                            if (selecionada.value === item.correta) {
+                                acertos++;
+                            }
+                        }
+                    });
+
+                    if (respondidas < dossieBeladona.length) {
+                        alert("A Sociedade Beladona não tolera omissões. Responda a todas as 7 perguntas antes de deslacrar o dossiê.");
+                        return;
+                    }
+
+                    let veredito = acertos === 7
+                        ? "Membro Honorário da Sociedade Beladona. Você guarda segredos melhor do que um túmulo selado."
+                        : acertos >= 5
+                        ? "Iniciado Promissor. Você sobreviveria a uma reunião na biblioteca oculta."
+                        : "Suspeita de infiltração 'normie'. Mantenha distância da estátua de Edgar Allan Poe.";
+
+                    resultado.style.display = "block";
+                    resultado.innerHTML = `
+                        <h3>Resultado Confidencial: ${acertos} de ${dossieBeladona.length} acertos</h3>
+                        <p><strong>Veredito da Sociedade:</strong> ${veredito}</p>
+                        <div class="dossie-verificacao">
+                            <h4>Arquivo de Verificação (Destrua após a leitura) 🔥</h4>
+                            <ul>
+                                ${dossieBeladona.map(item => `<li><strong>${item.explicacao}</strong></li>`).join("")}
+                            </ul>
+                        </div>
+                    `;
+                    resultado.scrollIntoView({ behavior: "smooth" });
+                });
+            }
+
+            const btnSecreto = document.getElementById("btnSecretoBeladona");
+            if (btnSecreto) {
+                btnSecreto.addEventListener("click", ativarQuizBeladona);
+            }
+
+            // Também ativa automaticamente se acessado via URL ?quiz=beladona
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("quiz") === "beladona") {
+                ativarQuizBeladona();
+            }
+        });
+    </script>
+</body>
+</html>
